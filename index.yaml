@@ -516,6 +516,47 @@ entries:
   rancher:
   - annotations:
       classification: UNCLASSIFIED
+      helm.sh/images: |
+        - name: rancher
+          image: rancher/rancher-server:v2.16.1
+        - name: rancher-assets
+          image: rancher/rancher-assets:v2.16-20261216T0118Z
+        - name: shell
+          image: rancher/shell:v0.9.2
+        - name: mirrored-bci-micro
+          image: rancher/mirrored-bci-micro:16.0-23.2
+        - name: kube-api-auth
+          image: rancher/kube-api-auth:v0.16.1
+        - name: rancher-agent
+          image: rancher/rancher-agent:v2.16.1
+        - name: system-agent
+          image: rancher/system-agent:v0.16.1
+        - name: wins
+          image: rancher/wins:v0.16.1
+          os: windows
+        - name: machine
+          image: rancher/machine:v0.15.0-rancher146.1
+    apiVersion: v2
+    appVersion: v2.16.1
+    created: "2026-12-17T17:20:05.252513493Z"
+    description: Install Rancher Server to manage Kubernetes clusters across providers.
+    digest: b06a68f4bae8fe57cfd90c710032bbebc9ec6ee75330a097df487de243967dea
+    home: https://rancher.com
+    icon: https://raw.githubusercontent.com/rancher/ui/master/public/assets/images/logos/welcome-cow.svg
+    keywords:
+    - rancher
+    kubeVersion: < 1.38.0-0
+    maintainers:
+    - email: charts@rancher.com
+      name: Rancher Labs
+    name: rancher
+    sources:
+    - https://github.com/rancher/rancher
+    urls:
+    - https://github.com/rancherfederal/carbide-charts/releases/download/rancher-2.16.1/rancher-2.16.1.tgz
+    version: 2.16.1
+  - annotations:
+      classification: UNCLASSIFIED
     apiVersion: v2
     appVersion: v2.15.5
     created: "2026-12-17T16:54:08.331747915Z"
@@ -4093,4 +4134,4 @@ entries:
     urls:
     - https://github.com/rancherfederal/carbide-charts/releases/download/stigatron-ui-0.1.0/stigatron-ui-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-17T16:54:08.332237688Z"
+generated: "2026-12-17T17:20:05.25310963Z"
