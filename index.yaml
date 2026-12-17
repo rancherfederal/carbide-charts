@@ -769,6 +769,27 @@ entries:
   - annotations:
       classification: UNCLASSIFIED
     apiVersion: v2
+    appVersion: v2.13.13
+    created: "2026-12-17T16:37:40.589083418Z"
+    description: Install Rancher Server to manage Kubernetes clusters across providers
+    digest: 6ea2d0a53c05ac78f06fba21384a492fa1abd434f02319ceea7f219f5d332546
+    home: https://rancher.com
+    icon: https://raw.githubusercontent.com/rancher/ui/master/public/assets/images/logos/welcome-cow.svg
+    keywords:
+    - rancher
+    kubeVersion: < 1.35.0-0
+    maintainers:
+    - email: charts@rancher.com
+      name: Rancher Labs
+    name: rancher
+    sources:
+    - https://github.com/rancher/rancher
+    urls:
+    - https://github.com/rancherfederal/carbide-charts/releases/download/rancher-2.13.13/rancher-2.13.13.tgz
+    version: 2.13.13
+  - annotations:
+      classification: UNCLASSIFIED
+    apiVersion: v2
     appVersion: v2.13.12
     created: "2026-11-25T18:16:41.689165453Z"
     description: Install Rancher Server to manage Kubernetes clusters across providers
@@ -4030,4 +4051,4 @@ entries:
     urls:
     - https://github.com/rancherfederal/carbide-charts/releases/download/stigatron-ui-0.1.0/stigatron-ui-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-17T16:28:00.56180825Z"
+generated: "2026-12-17T16:37:40.589384537Z"
