@@ -37,7 +37,7 @@ auditLog:
     # Optional: Image-specific registry override
     # registry: ""
     repository: "rancher/mirrored-bci-micro"
-    tag: 16.0-15.11
+    tag: 16.0-23.2
     # Optional: Image-specific pullPolicy Override
     # options: Always, Never, IfNotPresent
     pullPolicy: "IfNotPresent"
@@ -87,7 +87,7 @@ ingress:
   # When left blank the ingress will use the cluster default ingress class.
   # The ingress template only renders annotations for `ingress-nginx` by default.
   # Use `ingress.extraAnnotations` to define annotations for other ingress classes.
-  # As of March 2026 `ingress-nginx` has been retired and should be migrated away from. 
+  # As of March 2026 `ingress-nginx` has been retired and should be migrated away from.
   ingressClassName: ""
   # Certain ingress controllers will require the pathType or path to be set to a different value.
   pathType: ImplementationSpecific
@@ -166,9 +166,9 @@ noProxy: 127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.svc,.cluster.local
 image:
   # Optional: Image-specific registry override
   # registry: ""
-  repository: rancher/rancher
+  repository: rancher/rancher-server
   # Defaults to .Chart.appVersion
-  # rancher/rancher image tag. https://hub.docker.com/r/rancher/rancher/tags/
+  # rancher/rancher-server image tag. https://hub.docker.com/r/rancher/rancher-server/tags/
   tag: ""
   pullPolicy: IfNotPresent
 
@@ -176,7 +176,7 @@ image:
 # Override the name of the Rancher image to pull.
 # To override the registry location use systemDefaultRegistry instead.
 # rancherImage: ""
-# rancher/rancher image tag. https://hub.docker.com/r/rancher/rancher/tags/
+# rancher/rancher-server image tag. https://hub.docker.com/r/rancher/rancher-server/tags/
 # Defaults to .Chart.appVersion
 # rancherImageTag: v2.0.7
 # Override imagePullPolicy for rancher server images
@@ -221,6 +221,12 @@ systemRegistryInheritsPullSecrets: false
 # Set to use the packaged system charts
 useBundledSystemChart: false
 
+# Charts image used for bundled Helm charts
+# Important: update build.yaml when this default image needs to be changed, then run `go generate`.
+assetsImage:
+  repository: rancher/rancher-assets
+  tag: v2.16-20261216T0118Z
+
 # Certmanager version compatibility
 certmanager:
   version: ""
@@ -249,7 +255,7 @@ postDelete:
     # Optional: Image-specific registry override
     # registry: ""
     repository: "rancher/shell"
-    tag: "v0.8.5"
+    tag: "v0.9.2"
     # Optional: Image-specific pullPolicy Override
     # options: Always, Never, IfNotPresent
     # pullPolicy: "Always"
@@ -271,7 +277,7 @@ preUpgrade:
     # Optional: Image-specific registry override
     # registry: ""
     repository: "rancher/shell"
-    tag: "v0.8.5"
+    tag: "v0.9.2"
     # Optional: Image-specific pull policy override
     # pullPolicy: "Always"
 
@@ -294,6 +300,30 @@ extraTolerations: {}
 #    values:
 #      - us-north-42
 extraNodeSelectorTerms: {}
+
+podDisruptionBudget:
+  enabled: false
+  minAvailable: ""
+  maxUnavailable: ""
+  unhealthyPodEvictionPolicy: ""
+
+  # Optional: Add extra labels to the default selector
+  # These are merged with the standard selectorLabels (app: rancher)
+  extraMatchLabels: {}
+  #   tier: frontend
+  #   environment: production
+
+  # Advanced: Completely override the selector with custom logic
+  # When set, this replaces the default selector entirely (extraMatchLabels ignored)
+  # Use this for complex selectors with matchExpressions
+  selector: {}
+  #   matchLabels:
+  #     app: rancher
+  #     custom-label: value
+  #   matchExpressions:
+  #     - key: environment
+  #       operator: In
+  #       values: [prod, staging]
 
 livenessProbe:
   timeoutSeconds: 5
@@ -350,14 +380,14 @@ extraObjects: []
 
 # Control additional labels and annotations on namespaces create by Rancher.
 rancherNamespaces:
-
   # If enabled is true, the "cattle.io/managed-namespace" annotation will be applied to any new namespaces.
   enabled: false
 
-# Additional labels to be added to new namespaces.
-# labels:
-#   foo: bar
+  # If strict is true, project namespaces (except for the system project) will not receive the configured labels and annotations.
+  strict: false
 
-# Additional annotaitons to be added to new namespaces. Will be appied along with the "cattle.io/managed-namespace" annotation.  
-# annotations:
-#   foo: bar
+  # Additional labels to be added to new namespaces.
+  labels: {}
+
+  # Additional annotaitons to be added to new namespaces. Will be appied along with the "cattle.io/managed-namespace" annotation.
+  annotations: {}
